@@ -83,7 +83,7 @@
   .searchbar-engine-one-off-item:focus-visible {
     outline: none;
   }
- 
+
 
 /* We don't handle `:active` because it doesn't work on the search or settings
    buttons due to event.preventDefault() in SearchOneOffs._on_mousedown(). */
@@ -140,10 +140,10 @@
 
 .searchbar-separator {
   appearance: none;
- 
+
   padding: 0;
   border: 0;
- 
+
   color: inherit;
 }
 

@@ -672,7 +672,7 @@ menupopup > menuitem:is([checked="true"], [selected="true"]) .menu-iconic-icon {
 	> menupopup
 	> menuitem:not(
 		.menuitem-iconic,
- 
+
 		[type="radio"],
 		.in-menulist,
 		.in-menulist menuitem,
@@ -682,7 +682,7 @@ menupopup > menuitem:is([checked="true"], [selected="true"]) .menu-iconic-icon {
 	> menupopup
 	> menu:not(
 		.menu-iconic,
- 
+
 		[type="radio"],
 		.in-menulist,
 		.in-menulist menu,
@@ -898,7 +898,7 @@ menuitem[id="placesContext_openBookmarkContainer:tabs"] {
 #context_moveTabToNewGroup{
 	--menu-image: url("moveTabToGroup.svg");
 }
-	
+
 #context_ungroupTab{
 	--menu-image: url("ungroupTab.svg");
 }
@@ -976,12 +976,12 @@ menuitem[contexttype="fullscreen"][label*="Exit"] {
 #context_pinTab,
 #context_pinSelectedTabs,
 .customize-context-moveToPanel {
-  --menu-image: url("pin.svg"); 
+  --menu-image: url("pin.svg");
 }
 
 #context_unpinTab,
 #context_unpinSelectedTabs {
-  --menu-image: url("unpin.svg"); 
+  --menu-image: url("unpin.svg");
 }
 .customize-context-removeFromToolbar {
 	--menu-image: url("unpin.svg");
@@ -1136,7 +1136,7 @@ menuitem[id="placesContext_new:separator"] {
 	height: 24px !important;
 	width: 24px !important;
 }
- 
+
 /* new*/
 #placesContext_paste,
 #context-paste-no-formatting{

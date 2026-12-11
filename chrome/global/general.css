@@ -99,7 +99,7 @@ window#places {
 	color: #000 !important;
 	border-inline-start: 1px solid #bfbfbf !important;
 	box-shadow: inset 0 -1px #bfbfbf !important;
- 
+
 }
 
 #placeContentColumns :is(treecol, treecolpicker):where(:hover) {
@@ -145,7 +145,7 @@ window#places {
 #sidebar-box:not([lwt-sidebar]) {
 	--sidebar-background-color: light-dark(#f7f7f7, #3b3b3b) !important;
 	--sidebar-text-color: light-dark(#000, #fff) !important;
- 
+
 }
 
 #browser:not([style*="--sidebar-border-color"]) {
@@ -166,7 +166,7 @@ window#places {
 
 .sidebar-panel:not([lwt-sidebar]) #sidebar-search-container > #search-box,
 .sidebar-panel:not([lwt-sidebar]) #viewButton {
- 
+
 	background-color: light-dark(#fff, #2b2b2b) !important;
 	color: inherit !important;
 	border: 1px solid light-dark(#bfbfbf, #686868) !important;
@@ -216,7 +216,7 @@ window#places {
   --panel-separator-color: light-dark(rgb(0, 0, 0,0.1),rgba(255, 255, 255,0.1)) !important;
   --in-content-page-background: var(--fp-contextmenu-bgcolor) !important;
 }
- 
+
 /* App Menu */
 .addon-banner-item,
 .panel-banner-item {
@@ -559,8 +559,8 @@ menuitem[checked="true"]>.menu-iconic-left,
 .menuitem-iconic>.menu-iconic-left {
   margin: 0 !important;
 }
- 
- 
+
+
 
 menupopup:not(.PanelUI-subView),
 panel[type="autocomplete-richlistbox"],
@@ -582,7 +582,7 @@ panelview,
 
 }
 
- 
+
 .panel-arrowcontent {
   margin: 0 !important;
 }
@@ -590,7 +590,7 @@ panelview,
 .panel-arrowbox {
   display: none !important;
 }
- 
+
 menubar menupopup {
   padding: 1px 8px 20px !important;
   margin: -1px -4px -16px !important;
@@ -620,7 +620,7 @@ panel {
   }
 }
 
- 
+
 menupopup.PanelUI-subView {
   --fp-box-shadow: 0 0 0 1px var(--panel-border-color);
   --fp-margin: 1px !important;
@@ -674,7 +674,7 @@ panel menuseparator,
   margin: var(--fp-contextmenu-separator-vertical) 0 !important;
   padding: 0 !important;
   background: none !important;
-  border-top: 1px solid light-dark(rgb(0, 0, 0,0.1),rgba(255, 255, 255,0.1)) !important; 
+  border-top: 1px solid light-dark(rgb(0, 0, 0,0.1),rgba(255, 255, 255,0.1)) !important;
 
   &::before {
     content: unset !important;
@@ -756,7 +756,7 @@ menuitem:is(.menuitem-iconic:not([data-usercontextid]), [type="checkbox"], [type
 }
 
 .menu-right,
-.menu-accel-container {   
+.menu-accel-container {
   margin-inline-end: 0 !important;
   -moz-context-properties: fill;
   fill: currentColor !important;
@@ -831,12 +831,12 @@ menuitem[checked="true"]>.menu-iconic-left,
 .findbar-textbox:focus {
     outline: 2px solid rgba(0, 102, 255, 0.9) !important;
   }
-  
+
 .findbar-textbox[status="notfound"] {
     outline: 2px solid #E22850 !important;
   }
 
-  #tabbrowser-tabbox {  
+  #tabbrowser-tabbox {
     @media -moz-pref("sidebar.revamp") {
       outline: 0px solid transparent !important;
       box-shadow: none !important

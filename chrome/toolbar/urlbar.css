@@ -62,7 +62,7 @@
 	padding-block: 8px 0 !important;
 }
 
- 
+
 /* #urlbar[breakout][breakout-extend] {
 	left: 0 !important;
 	width: 100% !important;
@@ -141,10 +141,10 @@
 	outline: 1.5px solid var(--urlbar-hover-highlight-color);
 }
  #urlbar[focused]:not([suppress-focus-border]) > #urlbar-background, #searchbar:focus {
- 
+
     outline: 1.5px solid #0078d4 !important;
-} 
- 
+}
+
 /* move tracking protection button */
 #tracking-protection-icon-container,
 #page-action-buttons {
@@ -152,7 +152,7 @@
 	order: 2 !important;
 }
 
- 
+
 #searchbar {
 	padding: 0 4px !important;
 }
@@ -172,7 +172,7 @@
 		visibility: collapse !important;
 	}
 }
-/* 
+/*
 #urlbar[focused="true"]:not([suppress-focus-border]) > #urlbar-background,
 #searchbar:focus-within {
 	outline-offset: calc(var(--focus-outline-width) * -1 + 1px) !important;

@@ -8,7 +8,7 @@
 
 @-moz-document url-prefix(about:) {
     :root {
-        
+
         --newtab-primary-element-text-color: rgba(251, 251, 254, 1) !important;
         --in-content-page-color: light-dark(var(--newtab-background-color), #fff) !important;
         --in-content-page-background: light-dark(#f7f7f7, var(--newtab-background-color)) !important;
@@ -206,7 +206,7 @@
             border-radius: 8px;
             backdrop-filter: blur(6px);
             box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
-            
+
         }
         body.activity-stream .outer-wrapper .top-sites-list:not(.dnd-active) .top-site-outer:is(.active, :focus, :hover):after {
             background: rgba(255, 255, 255, 0)!important;
@@ -217,7 +217,7 @@
         body.activity-stream .outer-wrapper .top-sites-list:not(.dnd-active) .top-site-outer:is(.active, :focus, :hover){
             background: rgba(255, 255, 255, 0.1) !important;
         }
- 
+
     /* Firefox 124.0+ fix for homepage top-sites-list */
     #root .top-site-outer .top-site-inner > a {
         padding: 0 !important;
