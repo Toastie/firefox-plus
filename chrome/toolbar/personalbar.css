@@ -102,10 +102,12 @@ toolbarbutton.bookmark-item[open="true"]>.toolbarbutton-icon {
     }
     #PersonalToolbar:not(:-moz-lwtheme) {
         --toolbar-bgcolor: #f9f9fb;
+        --toolbar-background-color: #f9f9fb;
     }
     @media (prefers-color-scheme: dark) {
         #PersonalToolbar:not(:-moz-lwtheme) {
             --toolbar-bgcolor: rgb(43, 42, 51);
+            --toolbar-background-color: rgb(43, 42, 51);
         }
     }
     #PlacesToolbarItems>.bookmark-item,

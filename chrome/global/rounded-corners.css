@@ -3,7 +3,7 @@
 }
 #main-window:not([chromehidden~="toolbar"]) {
   --rounded-corners-padding: 4px;
-  --browser-frame-bgcolor: var(--toolbar-bgcolor, var(--lwt-accent-color));
+  --browser-frame-bgcolor: var(--toolbar-background-color, var(--toolbar-bgcolor, var(--lwt-accent-color)));
   --rounded-corners-radius: 8px;
   --rounded-corners-in-fullscreen: block
 }
@@ -48,7 +48,7 @@
   border-bottom-right-radius: var(--rounded-corners-radius) !important;
   left: var(--rounded-corners-padding) !important;
   transform: rotate(180deg) !important;
-  box-shadow: 0 0 0 18px var(--toolbar-bgcolor) !important;
+  box-shadow: 0 0 0 18px var(--toolbar-background-color, var(--toolbar-bgcolor)) !important;
   z-index: 1;
 }
 :root:is[inFullscreen] {

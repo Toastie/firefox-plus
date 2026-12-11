@@ -1,7 +1,9 @@
 :root {
 	--lwt-selected-tab-background-color: unset !important;
 	--tab-block-margin: 8px !important;
-	--tab-selected-bgcolor: var(--toolbar-bgcolor) !important;
+	/* Theme-owned variable (not read by Firefox itself), consumed by --fp-tab-corner-bg for the tab corner pieces.
+	   --toolbar-bgcolor is only a fallback for Firefox versions before it was renamed to --toolbar-background-color. */
+	--tab-selected-bgcolor: var(--toolbar-background-color, var(--toolbar-bgcolor)) !important;
 	& #TabsToolbar {
 		--tab-min-height: 32px !important;
 		--inline-tab-padding: 11px !important;
@@ -89,7 +91,7 @@
 .tab-background:is([selected], [multiselected]) {
 	--fp-tab-corner-bg: var(
 		--tab-selected-bgcolor,
-		var(--lwt-selected-tab-background-color, var(--toolbar-bgcolor))
+		var(--lwt-selected-tab-background-color, var(--toolbar-background-color, var(--toolbar-bgcolor)))
 	);
 }
 
@@ -108,6 +110,33 @@
 
 .tab-background:is([selected], [multiselected]) {
 	outline: none !important;
+}
+
+/* Selected tab must look exactly like the toolbar below it. Newer Firefox paints
+   a gradient (--toolbox-background-image / --toolbox-background-gradient) on the
+   window background behind the toolbars, and the toolbar colour is semi-transparent
+   on top of it. Replicate the same layers on the tab; `fixed` attaches the gradient
+   to the window instead of the tab, so it lines up with the top bar. Skipped for
+   lightweight themes, which supply their own images. */
+:root:not([lwtheme]) .tab-background:is([selected], [multiselected]) {
+	background-image:
+		image(var(--toolbar-background-color, var(--toolbar-bgcolor))),
+		var(--toolbox-background-image, none),
+		image(var(--toolbox-background-color, transparent)) !important;
+	background-repeat: no-repeat !important;
+	background-position: 0 0, var(--toolbox-background-position, right top), 0 0 !important;
+	background-size: auto, var(--toolbox-background-size, auto), auto !important;
+	background-attachment: scroll, fixed, fixed !important;
+	background-clip: border-box !important;
+	background-origin: border-box !important;
+}
+
+/* Firefox swaps the window background colour in unfocused windows. */
+:root:not([lwtheme]) .tab-background:is([selected], [multiselected]):-moz-window-inactive {
+	background-image:
+		image(var(--toolbar-background-color, var(--toolbar-bgcolor))),
+		var(--toolbox-background-image, none),
+		image(var(--toolbox-background-color-inactive, var(--toolbox-background-color, transparent))) !important;
 }
 
 #tabbrowser-tabs .tab-background[multiselected]:not([selected]) {
