@@ -66,7 +66,16 @@
         background-color: transparent !important;
     }
     @media (prefers-color-scheme: dark) {
+        .customize-menu {
+            background-color:light-dark(#fff,rgb(28, 27, 34)) !important;
+        }
+    }
+}
 
+/* dark-mode button override for about: pages, except about:addons whose
+   redesigned (rounded) buttons get a square box behind them otherwise */
+@-moz-document regexp("^about:(?!addons).*") {
+    @media (prefers-color-scheme: dark) {
         button:not(.ghost-button):not(.wallpapers-reset):not(.arrow-button):not(.enable-custom-image-input):not(.external-link):not(.context-menu-button.icon):not(.toggle-button):not(.category):not([role="menuitem"]):not(button[class*='devtools']):not(button[id*='toolbox']),
         menulist {
             border: 1px solid #44434f !important;
@@ -89,10 +98,6 @@
         menulist {
             border: 1px solid #44434f !important;
             background-color: light-dark(#EDEDED, #2d2c35) !important;
-        }
-
-        .customize-menu {
-            background-color:light-dark(#fff,rgb(28, 27, 34)) !important;
         }
     }
 }
