@@ -3,7 +3,7 @@
 	--tab-block-margin: 8px !important;
 	/* Theme-owned variable (not read by Firefox itself), consumed by --fp-tab-corner-bg for the tab corner pieces.
 	   --toolbar-bgcolor is only a fallback for Firefox versions before it was renamed to --toolbar-background-color. */
-	--tab-selected-bgcolor: var(--toolbar-background-color, var(--toolbar-bgcolor)) !important;
+	--tab-selected-bgcolor: var(--fp-toolbar-dark, var(--toolbar-background-color, var(--toolbar-bgcolor))) !important;
 	& #TabsToolbar {
 		--tab-min-height: 32px !important;
 		--inline-tab-padding: 11px !important;

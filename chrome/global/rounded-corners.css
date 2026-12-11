@@ -3,7 +3,7 @@
 }
 #main-window:not([chromehidden~="toolbar"]) {
   --rounded-corners-padding: 4px;
-  --browser-frame-bgcolor: var(--toolbar-background-color, var(--toolbar-bgcolor, var(--lwt-accent-color)));
+  --browser-frame-bgcolor: var(--fp-toolbar-dark, var(--toolbar-background-color, var(--toolbar-bgcolor, var(--lwt-accent-color))));
   --rounded-corners-radius: 8px;
 }
 #navigator-toolbox {

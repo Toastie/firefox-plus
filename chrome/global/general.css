@@ -7,6 +7,31 @@
     --in-content-primary-button-background-hover: #0960e4 !important;
     --in-content-primary-button-background-active: #0751be !important;
     --inactive-titlebar-opacity: 1 !important;
+    /* Darker toolbar colour in dark mode, so the selected tab (which shares it)
+       stands out more against the tab strip. Resolved here on :root and handed down
+       under a separate name, because redefining --toolbar-background-color in terms
+       of itself on one element would be a cycle.
+       The toolbar colour is semi-transparent over the window gradient. Scaling the
+       channels keeps its alpha (mixing in black would not), so the gradient still
+       shows through and the toolbar blends with the tab strip.
+       --fp-toolbar-darken: 1 = unchanged, lower = darker. */
+    --fp-toolbar-darken: 0.75;
+    --fp-toolbar-base: var(--toolbar-background-color, var(--toolbar-bgcolor));
+    --fp-toolbar-dark: light-dark(
+        var(--fp-toolbar-base),
+        rgb(from var(--fp-toolbar-base)
+            calc(r * var(--fp-toolbar-darken))
+            calc(g * var(--fp-toolbar-darken))
+            calc(b * var(--fp-toolbar-darken)) / alpha)
+    );
+}
+/* Themes bring their own colours: leave them alone. */
+:root[lwtheme] {
+    --fp-toolbar-dark: var(--fp-toolbar-base);
+}
+:root:not([lwtheme]) :is(#navigator-toolbox, #nav-bar, #browser) {
+    --toolbar-background-color: var(--fp-toolbar-dark) !important;
+    --toolbar-bgcolor: var(--fp-toolbar-dark) !important;
 }
 /* Change Colour of page when loading */
 :root:not(:-moz-lwtheme) #tabbrowser-tabpanels {
