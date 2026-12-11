@@ -15,7 +15,7 @@
 }
 :root[style*="--lwt-accent-color: rgb(240, 240, 244)"]
 	#urlbar[focused="true"]:not([suppress-focus-border])
-	> #urlbar-background,
+	> .urlbar-background,
 :root[style*="--lwt-accent-color: rgb(240, 240, 244)"] #searchbar:focus-within {
 	outline-color: color-mix(
 		in srgb,
@@ -24,18 +24,50 @@
 	) !important;
 }
 
-:root:not([lwtheme-brighttext="true"]) #urlbar-background {
+:root:not([lwtheme-brighttext="true"]) #urlbar:not([open], [popover-open]) > .urlbar-background {
 	box-shadow: var(--fp-urlbar-shadow, none);
 }
 
-#urlbar[open] > #urlbar-background {
+/* Newer Firefox draws the open urlbar as one "joint" surface (input + results
+   popover), each half painted with --urlbar-background-box-shadow-open and
+   extended by --urlbar-background-overhang-open. The old hard-coded shadow on
+   #urlbar[open] only hit one half and no longer matches, so tune the variables
+   instead (keeps both halves consistent). */
+#urlbar {
+	--urlbar-background-overhang-open: 4px !important;
+	--urlbar-background-box-shadow-open: 0 4px 8px rgb(0 0 0 / 0.25) !important;
+
+	/* Custom properties are resolved where they are declared. Firefox sets
+	   --urlbar-border-radius and --urlbarview-border-radius on :root (button/popup
+	   radius, not a pill), so override them here to get this theme's pill radius.
+	   Firefox's .urlbar rules derive --urlbar-background-border-radius and
+	   --urlbar-background-border-top-radius-open from them on this element, so
+	   they pick up the values below. */
+	--urlbar-border-radius: calc(var(--urlbar-height) / 2) !important;
+	--urlbarview-border-radius: var(--urlbar-border-radius) !important;
+
+	/* The results half of the open background: Firefox declares the joint outsets
+	   on :root from its own overhang and --urlbarview-margin-inline, so the
+	   inherited values ignore the overrides here. Re-declare them (and the margin
+	   itself, also from :root) to use this theme's values. */
+	--urlbarview-margin-inline: 0px !important;
+	--urlbarview-joint-background-outset-inline: calc(
+		var(--urlbar-background-overhang-open) + var(--urlbarview-margin-inline)
+	) !important;
+	--urlbarview-joint-background-outset-block: calc(
+		var(--urlbar-background-overhang-open) + var(--urlbarview-margin-block)
+	) !important;
+}
+
+#urlbar:is([open], [popover-open]) > .urlbar-background {
 	border-color: transparent !important;
-	box-shadow: 0 10px 16px #0005, 0 0 1px #0006 !important;
 }
 
 .urlbarView {
-	margin-inline: 0 !important;
-	width: 100% !important;
+	/* No fixed width: Firefox anchors the view to the input and stretches it to
+	   the input's width. A percentage width fights that and makes the view's
+	   width depend on the window's. */
+	margin-inline: var(--urlbarview-margin-inline) !important;
 	border-inline: 0 !important;
 }
 
@@ -46,12 +78,6 @@
 .urlbarView-row-inner {
 	border-radius: 0 !important;
 	padding-block: 8px !important;
-}
-
-.urlbarView-row:not([type="tip"], [type="dynamic"])[selected]
-	> .urlbarView-row-inner,
-.urlbarView-row-inner[selected] {
-	box-shadow: 3px 0 #47cbff inset !important;
 }
 
 #urlbar-anon-search-settings {
@@ -130,18 +156,17 @@
 	padding-inline: var(--fp-urlbar-icon-inline-padding) !important;
 }
 
-#urlbar-background,
-.urlbar-background,
+.urlbar:not([popover-open]) > .urlbar-background,
 #searchbar {
 	border-radius: var(--urlbar-icon-border-radius) !important;
 }
 
-#urlbar:hover:not([suppress-focus-border]) > #urlbar-background,
+#urlbar:hover:not([suppress-focus-border]) > .urlbar-background,
 #searchbar:hover {
 	outline: 1.5px solid var(--urlbar-hover-highlight-color);
 }
- #urlbar[focused]:not([suppress-focus-border]) > #urlbar-background, #searchbar:focus {
-
+#urlbar[focused]:not([suppress-focus-border]) > .urlbar-background,
+#searchbar:focus {
     outline: 1.5px solid #0078d4 !important;
 }
 
@@ -173,7 +198,7 @@
 	}
 }
 /*
-#urlbar[focused="true"]:not([suppress-focus-border]) > #urlbar-background,
+#urlbar[focused="true"]:not([suppress-focus-border]) > .urlbar-background,
 #searchbar:focus-within {
 	outline-offset: calc(var(--focus-outline-width) * -1 + 1px) !important;
 } */
@@ -292,8 +317,7 @@
 	opacity: 0.375;
 }
 
-#urlbar[open] .urlbarView,
-#urlbar[breakout][breakout-extend] > #urlbar-background {
+#urlbar[open] .urlbarView {
 	animation-name: fp-urlbar-animation !important;
 	animation-duration: 400ms !important;
 	transform-origin: top !important;

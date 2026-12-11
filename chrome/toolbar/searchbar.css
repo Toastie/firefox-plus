@@ -168,7 +168,7 @@
     --panel-border-radius: var(--arrowpanel-border-radius);
   }
 
-#urlbar[focused="true"]:not([suppress-focus-border]) > #urlbar-background, #searchbar:focus-within {
+#urlbar[focused="true"]:not([suppress-focus-border]) > .urlbar-background, #searchbar:focus-within {
   outline: 1px solid !important;
   outline-color:#0078d4 !important;
 }
