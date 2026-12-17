@@ -58,8 +58,8 @@
 }
 
 #statuspanel-label {
-	background-color: var(--toolbar-field-focus-background-color) !important;
-	color: var(--toolbar-field-focus-color) !important;
+	background-color: var(--toolbar-field-focus-background-color, var(--panel-background-color)) !important;
+	color: var(--toolbar-field-focus-color, var(--panel-text-color)) !important;
 	border-color: transparent !important;
 	box-shadow: 0 2px 5px #0004, 0 0 0 1px light-dark(#0002, #0004) !important;
 }
